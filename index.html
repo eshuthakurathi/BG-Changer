@@ -1,73 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09090f">
-  <title>BG LAB — Background Playground</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efe7">
+  <title>Colour Dept. — Background Generator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="style.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <main class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#"><span class="brand-mark">✳</span> BG<span>LAB</span></a>
-      <div class="top-actions"><span class="live-dot"></span><span class="mono">CREATIVE MODE / 01</span></div>
+  <main class="page">
+    <header class="masthead">
+      <a class="wordmark" href="#"><span class="mark">◩</span> COLOUR DEPT<span class="period">.</span></a>
+      <div class="mast-meta"><span>INDEPENDENT COLOUR TOOLS</span><span class="edition">ISSUE Nº 001</span></div>
     </header>
 
-    <section class="hero">
-      <p class="eyebrow">A PLAYGROUND FOR YOUR PIXELS</p>
-      <h1>Make the<br><span>background</span> behave.</h1>
-      <p class="subcopy">One click can change the whole atmosphere. Generate, remix, and save your next vibe.</p>
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="kicker"><span class="red-dot"></span> A LITTLE EXPERIMENT IN COLOUR</p>
+        <h1>Give your<br>screen a <em>new mood.</em></h1>
+        <p class="intro-note">Build a backdrop, bend the palette, keep the happy accidents.</p>
+      </div>
+      <div class="intro-stamp"><span>NO.</span><strong>01</strong><span>MAKE<br>SOMETHING<br>COLOURFUL</span></div>
     </section>
 
-    <section class="workspace">
-      <div class="preview-wrap">
+    <section class="studio">
+      <div class="canvas-column">
+        <div class="section-line"><span>01 / THE CANVAS</span><span id="modeLabel">GRADIENT STUDY</span></div>
         <div class="preview" id="preview">
-          <div class="preview-grid"></div>
-          <div class="preview-top"><span class="preview-tag"><i></i> LIVE PREVIEW</span><span class="mono" id="modeLabel">GRADIENT / RANDOM</span></div>
-          <div class="preview-center"><span class="preview-spark">✳</span><p id="vibeName">THE UNKNOWN</p><small id="colorReadout">#6C63FF · #FF6584</small></div>
-          <div class="preview-bottom"><span class="mono" id="hexReadout">LINEAR-GRADIENT</span><span class="mono" id="angleReadout">135°</span></div>
+          <div class="preview-noise"></div>
+          <div class="canvas-head"><span class="canvas-live"><i></i> LIVE OUTPUT</span><span class="canvas-index">COLOUR STUDY <b id="studyNumber">001</b></span></div>
+          <div class="canvas-title"><span class="canvas-symbol">✳</span><h2 id="vibeName">SUNDAY SOMEWHERE</h2><p id="colorReadout">#F15B3A &nbsp; / &nbsp; #F4C95D &nbsp; / &nbsp; #254E70</p></div>
+          <div class="canvas-foot"><span id="hexReadout">LINEAR / 135°</span><span>DRAG YOUR EYES, NOT YOUR MOUSE</span><span id="angleReadout">135°</span></div>
         </div>
-        <div class="preview-caption"><span>YOUR CANVAS. YOUR RULES.</span><span class="mono" id="historyCount">01 / 12</span></div>
+        <div class="canvas-caption"><span>AN EXERCISE IN HAPPY ACCIDENTS.</span><span id="historyCount">HISTORY 01</span></div>
       </div>
 
-      <aside class="control-panel">
-        <div class="panel-heading"><div><p class="eyebrow">CONTROL DECK</p><h2>Change the vibe.</h2></div><span class="panel-icon">⌘</span></div>
-        <div class="control-group">
-          <label>GENERATION MODE</label>
-          <div class="segmented" id="modeSwitch"><button class="active" data-mode="gradient">Gradient</button><button data-mode="solid">Solid</button><button data-mode="mesh">Mesh</button></div>
+      <aside class="toolbox">
+        <div class="toolbox-head"><div><p class="kicker">02 / THE MIXER</p><h2>Make a colour move.</h2></div><span class="asterisk">✳</span></div>
+        <div class="field">
+          <div class="field-head"><label>OUTPUT TYPE</label><span>CHOOSE YOUR FORMAT</span></div>
+          <div class="mode-switch" id="modeSwitch">
+            <button class="active" data-mode="gradient">Blend</button><button data-mode="solid">Single</button><button data-mode="mesh">Mesh</button>
+          </div>
         </div>
-        <div class="control-group">
-          <div class="label-line"><label>CHAOS LEVEL</label><span class="mono" id="chaosValue">65%</span></div>
+        <div class="field">
+          <div class="field-head"><label>WILDNESS</label><output id="chaosValue">65%</output></div>
           <input id="chaos" type="range" min="0" max="100" value="65">
-          <div class="range-labels"><span>CALM</span><span>UNHINGED</span></div>
+          <div class="range-ends"><span>POLITE</span><span>FULL SEND</span></div>
         </div>
-        <button class="generate-btn" id="generate"><span>✳</span> GENERATE VIBE <kbd>SPACE</kbd></button>
-        <div class="action-row"><button class="secondary-btn" id="autoBtn">▶ AUTO CHAOS</button><button class="secondary-btn" id="undoBtn">↶ UNDO</button></div>
-        <div class="control-group palette-group"><label>QUICK MOODS</label><div class="mood-grid">
-          <button data-mood="cyber" class="mood"><b class="swatch cyber"></b><span>Cyber</span></button>
-          <button data-mood="sunset" class="mood"><b class="swatch sunset"></b><span>Sunset</span></button>
-          <button data-mood="forest" class="mood"><b class="swatch forest"></b><span>Forest</span></button>
-          <button data-mood="candy" class="mood"><b class="swatch candy"></b><span>Candy</span></button>
-          <button data-mood="ocean" class="mood"><b class="swatch ocean"></b><span>Ocean</span></button>
-          <button data-mood="mono" class="mood"><b class="swatch mono-swatch"></b><span>Mono</span></button>
-        </div></div>
-        <div class="panel-footer"><span class="live-dot"></span> <span id="statusText">SYSTEM READY</span><span class="mono">V1.0</span></div>
+        <button class="make-button" id="generate"><span>MAKE ME SOMETHING</span><b>↗</b></button>
+        <div class="utility-row"><button id="autoBtn">↻ AUTO MIX</button><button id="undoBtn">↶ STEP BACK</button></div>
+        <div class="field moods-field">
+          <div class="field-head"><label>START WITH A MOOD</label><span>06 RECIPES</span></div>
+          <div class="mood-list">
+            <button class="mood" data-mood="citrus"><i class="swatch citrus"></i> Citrus Club <b>↗</b></button>
+            <button class="mood" data-mood="bluehour"><i class="swatch bluehour"></i> Blue Hour <b>↗</b></button>
+            <button class="mood" data-mood="tomato"><i class="swatch tomato"></i> Tomato Radio <b>↗</b></button>
+            <button class="mood" data-mood="meadow"><i class="swatch meadow"></i> Open Meadow <b>↗</b></button>
+            <button class="mood" data-mood="sorbet"><i class="swatch sorbet"></i> Sorbet Shop <b>↗</b></button>
+            <button class="mood" data-mood="ink"><i class="swatch ink"></i> Ink & Paper <b>↗</b></button>
+          </div>
+        </div>
+        <div class="toolbox-foot"><span class="status-led"></span><span id="statusText">READY WHEN YOU ARE</span><span>CD / 01</span></div>
       </aside>
     </section>
 
-    <section class="bottom-bar">
-      <div><p class="eyebrow">KEEP THAT VIBE</p><h3>Like what you see?</h3><p class="bottom-copy">Copy the CSS or save this look for later.</p></div>
-      <div class="bottom-actions"><button class="outline-btn" id="saveBtn">☆ SAVE LOOK</button><button class="copy-btn" id="copyBtn">COPY CSS ↗</button></div>
+    <section class="keep-section">
+      <div class="keep-copy"><p class="kicker">03 / TAKE IT WITH YOU</p><h2>Good one? Keep it.</h2><p>Save a favourite or take the CSS straight to your project.</p></div>
+      <div class="keep-actions"><button class="save-button" id="saveBtn">＋ SAVE THIS LOOK</button><button class="copy-button" id="copyBtn">COPY CSS <span>↗</span></button></div>
     </section>
-    <section class="saved-section"><div class="saved-heading"><h3>Saved looks <span id="savedCount">0</span></h3><button id="clearSaved">CLEAR ALL</button></div><div id="savedLooks" class="saved-looks"><p class="empty-state">Nothing saved yet. Find a vibe worth keeping.</p></div></section>
-    <footer><span>BG LAB © 2027</span><span>BUILT FOR EXPERIMENTS, NOT BORING BACKGROUNDS.</span><span>PRESS SPACE TO GENERATE</span></footer>
+
+    <section class="saved-section">
+      <div class="saved-head"><div><p class="kicker">YOUR LITTLE COLLECTION</p><h2>Saved studies <span id="savedCount">0</span></h2></div><button id="clearSaved">CLEAR COLLECTION ×</button></div>
+      <div id="savedLooks" class="saved-looks"><p class="empty-state">Your collection is empty. Save a look when one feels right.</p></div>
+    </section>
+    <footer><span>COLOUR DEPT. © 2027</span><span>MADE TO PLAY. BUILT TO BE USED.</span><span>SPACE — GENERATE &nbsp; / &nbsp; ⌘ Z — UNDO</span></footer>
   </main>
-  <div class="toast" id="toast">CSS COPIED</div>
+  <div class="toast" id="toast" role="status">CSS COPIED</div>
   <script src="script.js"></script>
 </body>
 </html>
