@@ -30,3 +30,6 @@
 @media(min-width:901px) and (max-height:850px){.intro{padding:34px 0 30px}.intro h1{font-size:clamp(46px,5.5vw,68px)}.intro-note{margin-top:12px}.preview{height:390px}.toolbox{gap:12px;padding:17px 18px 14px}.toolbox-head h2{font-size:19px}.field-head{margin-bottom:7px}.field-help{font-size:8px}.make-button{padding:11px 13px}.utility-row{margin-top:-7px}.mood{padding:5px 6px}.toolbox-foot{font-size:7px}}
 @media(max-width:900px){.studio{grid-template-columns:1fr}.preview{height:clamp(320px,52vh,440px)}.toolbox{gap:15px}}
 @media(max-width:600px){.study-guide{padding:15px}.study-notes{grid-template-columns:1fr}.study-guide h3{font-size:17px}.study-guide-trigger{font-size:8px}.study-guide-trigger b{margin-left:4px}}
+
+.color-names{font:9px 'DM Mono',monospace;letter-spacing:.7px;margin:8px 0 0;color:#20221fbb;text-transform:uppercase}
+@media(max-width:600px){.color-names{font-size:8px;letter-spacing:.2px}}
