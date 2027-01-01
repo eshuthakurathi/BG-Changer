@@ -3,6 +3,7 @@ const chaos=document.getElementById("chaos");
 const chaosValue=document.getElementById("chaosValue");
 const vibeName=document.getElementById("vibeName");
 const colorReadout=document.getElementById("colorReadout");
+const colorNames=document.getElementById("colorNames");
 const hexReadout=document.getElementById("hexReadout");
 const angleReadout=document.getElementById("angleReadout");
 const statusText=document.getElementById("statusText");
@@ -12,11 +13,24 @@ const savedCount=document.getElementById("savedCount");
 const modeLabel=document.getElementById("modeLabel");
 let mode="gradient",current={css:"linear-gradient(135deg,#f15b3a,#f4c95d,#254e70)",name:"SUNDAY SOMEWHERE",colors:["#F15B3A","#F4C95D","#254E70"],angle:135},history=[],saved=loadSaved(),autoTimer=null,study=1;
 const recipes={citrus:["#e5c92d","#e75b36","#f4e8b1"],bluehour:["#1d3557","#457b9d","#a8dadc"],tomato:["#d93826","#ef8354","#f2cc8f"],meadow:["#52734d","#9caf88","#d7c98a"],sorbet:["#f49ac2","#f7d46b","#9ad9d6"],ink:["#20221f","#77776e","#dedbd2"]};
-const titles=["SUNDAY SOMEWHERE","ORANGE THEORY","BLUE ON MONDAY","PEACH STATIC","AFTER THE RAIN","PICNIC SEASON","WARM FREQUENCY","SOFT LANDING","TANGERINE DREAM","OFF THE RECORD"];
+
+const namedColours=[
+["Ink",32,34,31],["Charcoal",55,57,53],["Slate",105,112,119],["Stone Grey",145,145,132],["Cloud",220,219,210],["Paper",242,239,231],
+["Navy",29,53,87],["Ocean Blue",37,79,112],["Sky Blue",90,160,205],["Teal",40,145,135],["Mint",105,205,165],["Forest Green",65,105,75],["Sage",156,175,136],
+["Lemon",235,215,65],["Golden Yellow",244,201,93],["Peach",245,170,125],["Tangerine",235,125,55],["Coral",225,95,75],["Tomato Red",210,56,38],["Rose",220,125,150],["Blush Pink",244,170,190],["Lavender",175,155,220],["Lilac",195,175,220],["Chocolate",110,70,48],["Sand",205,180,135],["Cream",245,230,195]
+];
+function getColourName(hex){
+ const value=hex.replace("#","");
+ const rgb=[0,2,4].map(i=>parseInt(value.slice(i,i+2),16));
+ let closest=namedColours[0],distance=Infinity;
+ namedColours.forEach(item=>{const d=(rgb[0]-item[1])**2+(rgb[1]-item[2])**2+(rgb[2]-item[3])**2;if(d<distance){distance=d;closest=item}});
+ return closest[0];
+}
+\nconst titles=["SUNDAY SOMEWHERE","ORANGE THEORY","BLUE ON MONDAY","PEACH STATIC","AFTER THE RAIN","PICNIC SEASON","WARM FREQUENCY","SOFT LANDING","TANGERINE DREAM","OFF THE RECORD"];
 const rand=n=>Math.floor(Math.random()*n);
 const randomHex=()=>"#"+rand(0x1000000).toString(16).padStart(6,"0");
 function build(colors,angle){if(mode==="solid")return colors[0];if(mode==="mesh")return "radial-gradient(at "+rand(90)+"% "+rand(90)+"%,"+colors[0]+" 0%,transparent 58%),radial-gradient(at "+rand(90)+"% "+rand(90)+"%,"+colors[1]+" 0%,transparent 58%),radial-gradient(at 50% 50%,"+colors[2]+" 0%,"+colors[0]+" 100%)";return "linear-gradient("+angle+"deg,"+colors.join(",")+")"}
-function paint(item,remember=true){if(remember){history.push({...current});if(history.length>12)history.shift()}current=item;preview.style.background=item.css;vibeName.textContent=item.name;colorReadout.textContent=item.colors.join("  /  ");hexReadout.textContent=mode.toUpperCase()+" / "+item.colors[0];angleReadout.textContent=mode==="gradient"?item.angle+"°":"LIVE";study++;document.getElementById("studyNumber").textContent=String(study).padStart(3,"0");historyCount.textContent="HISTORY "+String(history.length+1).padStart(2,"0");statusText.textContent="NEW STUDY GENERATED"}
+function paint(item,remember=true){if(remember){history.push({...current});if(history.length>12)history.shift()}current=item;preview.style.background=item.css;vibeName.textContent=item.name;colorReadout.textContent=item.colors.join("  /  ");colorNames.textContent=item.colors.map(getColourName).join("  /  ");hexReadout.textContent=mode.toUpperCase()+" / "+item.colors[0];angleReadout.textContent=mode==="gradient"?item.angle+"°":"LIVE";study++;document.getElementById("studyNumber").textContent=String(study).padStart(3,"0");historyCount.textContent="HISTORY "+String(history.length+1).padStart(2,"0");statusText.textContent="NEW STUDY GENERATED"}
 function generate(palette){const wild=Number(chaos.value)/100;let colors;if(palette)colors=[...palette];else{const base=[randomHex(),randomHex(),randomHex()];colors=base.map((c,i)=>i===0||wild>.35?c:base[0])}const angle=wild<.2?135:rand(360);const item={css:build(colors,angle),name:titles[rand(titles.length)],colors,angle};paint(item)}
 function loadSaved(){try{return JSON.parse(localStorage.getItem("colourDeptSaved")||"[]")}catch{return []}}
 function persist(){try{localStorage.setItem("colourDeptSaved",JSON.stringify(saved))}catch{showToast("BROWSER STORAGE UNAVAILABLE")}}
