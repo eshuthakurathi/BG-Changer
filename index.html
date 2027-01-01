@@ -28,12 +28,27 @@
 
     <section class="studio">
       <div class="canvas-column">
-        <div class="section-line"><span>01 / THE CANVAS</span><span id="modeLabel">GRADIENT STUDY</span></div>
+        <div class="section-line"><span>01 / THE CANVAS</span><button class="study-guide-trigger" id="studyGuideToggle" aria-expanded="false" aria-controls="studyGuide">GRADIENT STUDY <b>↗ HOW IT WORKS</b></button></div>
         <div class="preview" id="preview">
           <div class="preview-noise"></div>
           <div class="canvas-head"><span class="canvas-live"><i></i> LIVE OUTPUT</span><span class="canvas-index">COLOUR STUDY <b id="studyNumber">001</b></span></div>
           <div class="canvas-title"><span class="canvas-symbol">✳</span><h2 id="vibeName">SUNDAY SOMEWHERE</h2><p id="colorReadout">#F15B3A &nbsp; / &nbsp; #F4C95D &nbsp; / &nbsp; #254E70</p><span class="name-explainer">A RANDOM TITLE FOR THIS COLOUR COMBINATION</span></div>
           <div class="canvas-foot"><span id="hexReadout">LINEAR / 135°</span><span>DRAG YOUR EYES, NOT YOUR MOUSE</span><span id="angleReadout">135°</span></div>
+        </div>
+
+        <div class="study-guide" id="studyGuide" hidden>
+          <div class="study-guide-head"><span>FIELD NOTES / COLOUR THEORY</span><button id="closeStudyGuide" aria-label="Close colour guide">×</button></div>
+          <h3>Read the colours, not just the picture.</h3>
+          <div class="study-notes">
+            <article><b>01 / THE THREE COLOURS</b><p>The HEX codes under the title are the palette: three colours used to create this background. A HEX code starts with # and has six digits. The pairs represent Red, Green and Blue (RGB). More red, green or blue changes the final colour.</p></article>
+            <article><b>02 / HOW A BLEND WORKS</b><p>Blend is a linear gradient. The browser moves from one colour stop to the next along a direction, mixing intermediate shades between them. With red, yellow and blue stops, you see orange-like and greenish transitions where the colours meet. It is a visual blend, not paint mixing.</p></article>
+            <article><b>03 / WHAT WILDNESS CHANGES</b><p>Wildness is the generator's variation setting. At low values, the angle stays predictable and the palette is less varied. At higher values, the generator is more willing to use distinct random colours and a changing angle. It does not mean brightness or saturation.</p></article>
+            <article><b>04 / WHY “SUNDAY SOMEWHERE”?</b><p>That is a randomly chosen creative name for the current study. It does not describe a real place or change the colours. The HEX codes are the actual palette; the title is just a label to make each result memorable.</p></article>
+            <article><b>05 / THE THREE OUTPUT TYPES</b><p>Blend creates a directional colour transition. Single fills the canvas with the first palette colour. Mesh layers soft radial colour pools so the shades appear to glow and overlap.</p></article>
+            <article><b>06 / THE SIX MOODS</b><p>Citrus Club is sunny yellow and orange. Blue Hour uses deep and soft blues. Tomato Radio is warm red and peach. Open Meadow is leafy green and muted yellow. Sorbet Shop is pastel pink, yellow and mint. Ink & Paper is charcoal, grey and off-white. They are preset palettes to explore, not strict rules.</p></article>
+            <article><b>07 / ANGLE AND CSS</b><p>The angle sets the direction of a Blend: 0° runs left to right and 90° runs bottom to top. Copy CSS gives you the generated background declaration, ready to paste into a website rule.</p></article>
+            <article><b>08 / EXPERIMENT</b><p>Pick Blue Hour, generate a few times at 10% Wildness, then try 90%. Compare the HEX codes and angle. Switch Blend to Mesh to see how the same palette behaves with a different layout.</p></article>
+          </div>
         </div>
         <div class="canvas-caption"><span>AN EXERCISE IN HAPPY ACCIDENTS.</span><span id="historyCount">HISTORY 01</span></div>
       </div>
@@ -79,7 +94,7 @@
             <article><span class="guide-number">02</span><h3>Pick an output type</h3><p><b>Blend:</b> smoothly mixes colours across the canvas. <b>Single:</b> fills the whole canvas with one colour. <b>Mesh:</b> layers soft colour pools for a more fluid look.</p></article>
             <article><span class="guide-number">03</span><h3>What does Wildness do?</h3><p>It controls how varied the generated result can be. Low values keep the palette calmer and more consistent. Higher values allow more distinct colours and changing gradient directions.</p></article>
             <article><span class="guide-number">04</span><h3>Why is it called “Sunday Somewhere”?</h3><p>That is a randomly selected title for the generated look. It is not a colour code or preset. The actual recipe is the three HEX codes underneath it. The angle controls Blend direction: 0° runs left to right; 90° runs bottom to top.</p></article>
-            <article><span class="guide-number">05</span><h3>What does “Start with a mood” mean?</h3><p>These are preset colour recipes, not filters. Clicking one loads its three colours as a starting palette. Citrus is sunny, Blue Hour is cool, Tomato is bold, Meadow is earthy, Sorbet is soft, and Ink & Paper is muted.</p></article>
+            <article><span class="guide-number">05</span><h3>What does “Start with a mood” mean?</h3><p>These are six preset colour recipes. Clicking one immediately applies its three-colour palette and generates a new Blend background. Citrus is sunny, Blue Hour is cool, Tomato is bold, Meadow is earthy, Sorbet is soft, and Ink & Paper is muted.</p></article>
             <article><span class="guide-number">06</span><h3>Keep or reuse a result</h3><p><b>Save this look</b> stores it in this browser. Click a saved tile to bring it back. <b>Copy CSS</b> copies the background code so you can paste it into your own website's stylesheet.</p></article>
           </div>
           <div class="guide-tip"><b>TRY THIS:</b> Choose Blend → select Blue Hour → move Wildness to 80% → press Make Me Something. Then switch to Mesh and compare.</div>
