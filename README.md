@@ -1,55 +1,33 @@
-# 🎨 BG Changer
+# BG Lab — Background Playground
 
-A simple background color changer web app built with HTML, CSS, and JavaScript.
+A playful background generator built with vanilla HTML, CSS and JavaScript. Generate unusual backgrounds, switch visual modes, save favourites and copy the CSS.
 
----
+## Features
+- Random gradient, solid-colour and layered mesh background modes
+- Chaos level control
+- Six quick mood palettes: Cyber, Sunset, Forest, Candy, Ocean and Mono
+- Auto Chaos mode with timed background generation
+- Undo previous background changes
+- Save up to eight favourite looks and reload them
+- Copy the current background CSS
+- Keyboard shortcuts: Space to generate, Ctrl/Cmd + Z to undo
+- Responsive layout
 
-## 🚀 How to Run
+## Run locally
+```bash
+git clone https://github.com/eshuthakurathi/BG-Changer.git
+cd BG-Changer
+```
 
-1. Clone the repository  
-   ```bash
-   git clone https://github.com/eshuthakurathi/BG-Changer.git
+Open `index.html` in a browser. No build step or package installation is required.
 
-   
-2. Go to the project directory
-   cd BG-Changer
+## Project structure
+```
+BG-Changer/
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+```
 
-   
-3. Open the index.html file in your browser
-    Double-click the file
-    Or right-click → Open with → Browser of your choice
-
----
-
-✨ Features
-  1. Random background color change on button click
-  2. Smooth color transition effect
-  3. Minimal UI
-  4. Fully responsive design
-
----
-
-📁 Project Structure
-    BG-Changer/
-    ├── index.html
-    ├── style.css
-    └── script.js
-
----
-
-## 🤝 Contributing
-
-Contributions, issues and feature requests are welcome!  
-Feel free to open a [Pull Request](https://github.com/eshuthakurathi/BG-Changer/pulls) or [Issue](https://github.com/eshuthakurathi/BG-Changer/issues).
-
----
-
-## 📄 License
-
-This project is open-source and available under the [MIT License](LICENSE).
-
----
-
-© 2025 Ishu Thakurathi. Made with ❤️.
-
-
+Made by Ishu Thakurathi.
