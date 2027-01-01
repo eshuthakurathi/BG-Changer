@@ -37,5 +37,5 @@ renderSaved();paint(current,false);
 const studyGuide=document.getElementById("studyGuide");
 const studyToggle=document.getElementById("studyGuideToggle");
 const closeStudy=document.getElementById("closeStudyGuide");
-studyToggle.addEventListener("click",()=>{const opening=studyGuide.hidden;studyGuide.hidden=!opening;studyToggle.setAttribute("aria-expanded",String(opening));studyToggle.querySelector("b").textContent=opening?"× CLOSE GUIDE":"↗ HOW IT WORKS";if(opening&&window.matchMedia("(max-width: 900px)").matches)studyGuide.scrollIntoView({behavior:"smooth",block:"nearest"})});
+studyToggle.addEventListener("click",()=>{const opening=studyGuide.hidden;studyGuide.hidden=!opening;studyToggle.setAttribute("aria-expanded",String(opening));studyToggle.querySelector("b").textContent=opening?"× CLOSE GUIDE":"↗ HOW IT WORKS";if(opening)studyGuide.scrollIntoView({behavior:"smooth",block:"start"})});
 closeStudy.addEventListener("click",()=>{studyGuide.hidden=true;studyToggle.setAttribute("aria-expanded","false");studyToggle.querySelector("b").textContent="↗ HOW IT WORKS";studyToggle.focus()});
