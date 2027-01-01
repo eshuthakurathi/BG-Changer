@@ -1,18 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Background Editor</title>
-    <link href="style.css" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090f">
+  <title>BG LAB — Background Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
 </head>
-<body style = "background-color:aliceblue">
-    <h1 style="color:rgb(97, 199, 38);">CLICK TO CHANGE BACKGROUND COLOR</h1>
-    <hr>
-    <div class="container">
-        <button>Change color</button>
-    </div>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">✳</span> BG<span>LAB</span></a>
+      <div class="top-actions"><span class="live-dot"></span><span class="mono">CREATIVE MODE / 01</span></div>
+    </header>
 
-    <script src ="script.js"></script>
+    <section class="hero">
+      <p class="eyebrow">A PLAYGROUND FOR YOUR PIXELS</p>
+      <h1>Make the<br><span>background</span> behave.</h1>
+      <p class="subcopy">One click can change the whole atmosphere. Generate, remix, and save your next vibe.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="preview-wrap">
+        <div class="preview" id="preview">
+          <div class="preview-grid"></div>
+          <div class="preview-top"><span class="preview-tag"><i></i> LIVE PREVIEW</span><span class="mono" id="modeLabel">GRADIENT / RANDOM</span></div>
+          <div class="preview-center"><span class="preview-spark">✳</span><p id="vibeName">THE UNKNOWN</p><small id="colorReadout">#6C63FF · #FF6584</small></div>
+          <div class="preview-bottom"><span class="mono" id="hexReadout">LINEAR-GRADIENT</span><span class="mono" id="angleReadout">135°</span></div>
+        </div>
+        <div class="preview-caption"><span>YOUR CANVAS. YOUR RULES.</span><span class="mono" id="historyCount">01 / 12</span></div>
+      </div>
+
+      <aside class="control-panel">
+        <div class="panel-heading"><div><p class="eyebrow">CONTROL DECK</p><h2>Change the vibe.</h2></div><span class="panel-icon">⌘</span></div>
+        <div class="control-group">
+          <label>GENERATION MODE</label>
+          <div class="segmented" id="modeSwitch"><button class="active" data-mode="gradient">Gradient</button><button data-mode="solid">Solid</button><button data-mode="mesh">Mesh</button></div>
+        </div>
+        <div class="control-group">
+          <div class="label-line"><label>CHAOS LEVEL</label><span class="mono" id="chaosValue">65%</span></div>
+          <input id="chaos" type="range" min="0" max="100" value="65">
+          <div class="range-labels"><span>CALM</span><span>UNHINGED</span></div>
+        </div>
+        <button class="generate-btn" id="generate"><span>✳</span> GENERATE VIBE <kbd>SPACE</kbd></button>
+        <div class="action-row"><button class="secondary-btn" id="autoBtn">▶ AUTO CHAOS</button><button class="secondary-btn" id="undoBtn">↶ UNDO</button></div>
+        <div class="control-group palette-group"><label>QUICK MOODS</label><div class="mood-grid">
+          <button data-mood="cyber" class="mood"><b class="swatch cyber"></b><span>Cyber</span></button>
+          <button data-mood="sunset" class="mood"><b class="swatch sunset"></b><span>Sunset</span></button>
+          <button data-mood="forest" class="mood"><b class="swatch forest"></b><span>Forest</span></button>
+          <button data-mood="candy" class="mood"><b class="swatch candy"></b><span>Candy</span></button>
+          <button data-mood="ocean" class="mood"><b class="swatch ocean"></b><span>Ocean</span></button>
+          <button data-mood="mono" class="mood"><b class="swatch mono-swatch"></b><span>Mono</span></button>
+        </div></div>
+        <div class="panel-footer"><span class="live-dot"></span> <span id="statusText">SYSTEM READY</span><span class="mono">V1.0</span></div>
+      </aside>
+    </section>
+
+    <section class="bottom-bar">
+      <div><p class="eyebrow">KEEP THAT VIBE</p><h3>Like what you see?</h3><p class="bottom-copy">Copy the CSS or save this look for later.</p></div>
+      <div class="bottom-actions"><button class="outline-btn" id="saveBtn">☆ SAVE LOOK</button><button class="copy-btn" id="copyBtn">COPY CSS ↗</button></div>
+    </section>
+    <section class="saved-section"><div class="saved-heading"><h3>Saved looks <span id="savedCount">0</span></h3><button id="clearSaved">CLEAR ALL</button></div><div id="savedLooks" class="saved-looks"><p class="empty-state">Nothing saved yet. Find a vibe worth keeping.</p></div></section>
+    <footer><span>BG LAB © 2027</span><span>BUILT FOR EXPERIMENTS, NOT BORING BACKGROUNDS.</span><span>PRESS SPACE TO GENERATE</span></footer>
+  </main>
+  <div class="toast" id="toast">CSS COPIED</div>
+  <script src="script.js"></script>
 </body>
 </html>
