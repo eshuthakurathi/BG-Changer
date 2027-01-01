@@ -32,7 +32,7 @@
         <div class="preview" id="preview">
           <div class="preview-noise"></div>
           <div class="canvas-head"><span class="canvas-live"><i></i> LIVE OUTPUT</span><span class="canvas-index">COLOUR STUDY <b id="studyNumber">001</b></span></div>
-          <div class="canvas-title"><span class="canvas-symbol">✳</span><h2 id="vibeName">SUNDAY SOMEWHERE</h2><p id="colorReadout">#F15B3A &nbsp; / &nbsp; #F4C95D &nbsp; / &nbsp; #254E70</p></div>
+          <div class="canvas-title"><span class="canvas-symbol">✳</span><h2 id="vibeName">SUNDAY SOMEWHERE</h2><p id="colorReadout">#F15B3A &nbsp; / &nbsp; #F4C95D &nbsp; / &nbsp; #254E70</p><span class="name-explainer">A RANDOM TITLE FOR THIS COLOUR COMBINATION</span></div>
           <div class="canvas-foot"><span id="hexReadout">LINEAR / 135°</span><span>DRAG YOUR EYES, NOT YOUR MOUSE</span><span id="angleReadout">135°</span></div>
         </div>
         <div class="canvas-caption"><span>AN EXERCISE IN HAPPY ACCIDENTS.</span><span id="historyCount">HISTORY 01</span></div>
@@ -41,20 +41,20 @@
       <aside class="toolbox">
         <div class="toolbox-head"><div><p class="kicker">02 / THE MIXER</p><h2>Make a colour move.</h2></div><span class="asterisk">✳</span></div>
         <div class="field">
-          <div class="field-head"><label>OUTPUT TYPE</label><span>CHOOSE YOUR FORMAT</span></div>
+          <div class="field-head"><label>OUTPUT TYPE</label><span>HOW COLOURS ARE ARRANGED</span></div><p class="field-help">Blend mixes shades. Single uses one flat colour. Mesh layers soft colour spots.</p>
           <div class="mode-switch" id="modeSwitch">
             <button class="active" data-mode="gradient">Blend</button><button data-mode="solid">Single</button><button data-mode="mesh">Mesh</button>
           </div>
         </div>
         <div class="field">
-          <div class="field-head"><label>WILDNESS</label><output id="chaosValue">65%</output></div>
+          <div class="field-head"><label>WILDNESS</label><output id="chaosValue">65%</output></div><p class="field-help">Controls how different the generated colours can be. Higher means more contrast and surprise.</p>
           <input id="chaos" type="range" min="0" max="100" value="65">
           <div class="range-ends"><span>POLITE</span><span>FULL SEND</span></div>
         </div>
         <button class="make-button" id="generate"><span>MAKE ME SOMETHING</span><b>↗</b></button>
         <div class="utility-row"><button id="autoBtn">↻ AUTO MIX</button><button id="undoBtn">↶ STEP BACK</button></div>
         <div class="field moods-field">
-          <div class="field-head"><label>START WITH A MOOD</label><span>06 RECIPES</span></div>
+          <div class="field-head"><label>START WITH A MOOD</label><span>6 READY-MADE PALETTES</span></div><p class="field-help mood-help-copy">A mood is a preset group of colours. Pick one as a starting point, then press Make Me Something to remix it.</p>
           <div class="mood-list">
             <button class="mood" data-mood="citrus"><i class="swatch citrus"></i> Citrus Club <b>↗</b></button>
             <button class="mood" data-mood="bluehour"><i class="swatch bluehour"></i> Blue Hour <b>↗</b></button>
@@ -78,8 +78,8 @@
             <article><span class="guide-number">01</span><h3>What are these HEX codes?</h3><p>A code like <code>#F15B3A</code> is a colour's digital address. It has six characters: the first two set Red, the next two Green, and the last two Blue. <code>#000000</code> is black; <code>#FFFFFF</code> is white.</p><div class="guide-swatches"><i style="background:#f15b3a"></i><i style="background:#f4c95d"></i><i style="background:#254e70"></i></div></article>
             <article><span class="guide-number">02</span><h3>Pick an output type</h3><p><b>Blend:</b> smoothly mixes colours across the canvas. <b>Single:</b> fills the whole canvas with one colour. <b>Mesh:</b> layers soft colour pools for a more fluid look.</p></article>
             <article><span class="guide-number">03</span><h3>What does Wildness do?</h3><p>It controls how varied the generated result can be. Low values keep the palette calmer and more consistent. Higher values allow more distinct colours and changing gradient directions.</p></article>
-            <article><span class="guide-number">04</span><h3>What is a gradient angle?</h3><p>The angle controls the direction in which a Blend background moves. For example, 0° runs left to right, while 90° runs bottom to top. The angle is shown on the preview.</p></article>
-            <article><span class="guide-number">05</span><h3>Start with a mood</h3><p>Each mood is a ready-made colour palette: Citrus is bright and warm, Blue Hour is cool, Tomato is punchy, Meadow is earthy, Sorbet is soft, and Ink & Paper is minimal.</p></article>
+            <article><span class="guide-number">04</span><h3>Why is it called “Sunday Somewhere”?</h3><p>That is a randomly selected title for the generated look. It is not a colour code or preset. The actual recipe is the three HEX codes underneath it. The angle controls Blend direction: 0° runs left to right; 90° runs bottom to top.</p></article>
+            <article><span class="guide-number">05</span><h3>What does “Start with a mood” mean?</h3><p>These are preset colour recipes, not filters. Clicking one loads its three colours as a starting palette. Citrus is sunny, Blue Hour is cool, Tomato is bold, Meadow is earthy, Sorbet is soft, and Ink & Paper is muted.</p></article>
             <article><span class="guide-number">06</span><h3>Keep or reuse a result</h3><p><b>Save this look</b> stores it in this browser. Click a saved tile to bring it back. <b>Copy CSS</b> copies the background code so you can paste it into your own website's stylesheet.</p></article>
           </div>
           <div class="guide-tip"><b>TRY THIS:</b> Choose Blend → select Blue Hour → move Wildness to 80% → press Make Me Something. Then switch to Mesh and compare.</div>
